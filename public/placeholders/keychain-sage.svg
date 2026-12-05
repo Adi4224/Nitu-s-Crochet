@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <pattern id="knit" width="28" height="24" patternUnits="userSpaceOnUse">
+      <path d="M4 6 L14 18 L24 6" stroke="#56704d" stroke-width="2" fill="none" opacity="0.08" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="#e3eadc"/>
+  <rect width="600" height="600" fill="url(#knit)"/>
+  
+    <circle cx="300" cy="140" r="52" fill="none" stroke="#b8aca4" stroke-width="12"/>
+    <path d="M300 192 V250" stroke="#b8aca4" stroke-width="10" stroke-dasharray="14 6"/>
+    <path d="M300 490 C 160 400, 150 290, 220 265 C 260 252, 290 275, 300 300 C 310 275, 340 252, 380 265 C 450 290, 440 400, 300 490 Z"
+      fill="#9fb495" stroke="#56704d" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+    <circle cx="255" cy="330" r="14" fill="#fff" opacity="0.5"/>
+  <text x="300" y="575" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#56704d" opacity="0.7">Sample illustration</text>
+</svg>

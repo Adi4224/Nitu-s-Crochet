@@ -1,0 +1,364 @@
+/*
+  LANDSCAPE STYLES
+  ================
+  Colours: every part of the scene reads its colour from a --scene-*
+  variable. MORNING values are on :root, NIGHT values on
+  [data-theme="night"]. Shapes never change — only these colours.
+
+  Transitions: browsers can smoothly animate "fill", "opacity" and
+  "transform". Each part has its own duration/delay, and the delay that
+  applies is the one written for the state being ENTERED — so going to
+  night, stars wait for the sky to darken first; going back to morning,
+  they fade straight away. The whole thing unfolds like dusk (or dawn).
+*/
+
+/* ----------------------------------------------------------------------
+   Colour palettes
+   ---------------------------------------------------------------------- */
+:root {
+  --scene-hill-far: #bcdcab;
+  --scene-hill-mid: #93c584;
+  --scene-hill-near: #74ac69;
+  --scene-tree: #5f9a5a;
+  --scene-tree-light: #7cb671;
+  --scene-trunk: #8b6a4f;
+  --scene-wall: #fff4e2;
+  --scene-wall-shade: #f1e2c9;
+  --scene-roof: #c9766a;
+  --scene-trim: #8a5a44;
+  --scene-door: #9b6a50;
+  --scene-window: #cfe6f3;
+  --scene-frame: #fffaf1;
+  --scene-fence: #f4e6d0;
+  --scene-path: #ead7b3;
+  --scene-stem: #5b9558;
+  --scene-leaf: #6fa766;
+  --scene-flower-pink: #f2a5b4;
+  --scene-flower-coral: #f4a58c;
+  --scene-flower-yellow: #f6d36b;
+  --scene-flower-lavender: #c6a8e2;
+  --scene-flower-white: #fffaf0;
+  --scene-flower-centre: #f2c14e;
+  --scene-sun: #ffd76e;
+}
+
+:root[data-theme="night"] {
+  --scene-hill-far: #2b3a5e;
+  --scene-hill-mid: #22364c;
+  --scene-hill-near: #1b2f3d;
+  --scene-tree: #19293a;
+  --scene-tree-light: #22354a;
+  --scene-trunk: #2a2433;
+  --scene-wall: #4a4d6e;
+  --scene-wall-shade: #3c3f5d;
+  --scene-roof: #4b3150;
+  --scene-trim: #2c2337;
+  --scene-door: #3a2c3f;
+  --scene-window: #ffd277; /* lamplight */
+  --scene-frame: #5b5a7a;
+  --scene-fence: #3d4260;
+  --scene-path: #34384f;
+  --scene-stem: #2a4a43;
+  --scene-leaf: #2f5249;
+  /* Same flowers, same places — just moonlit */
+  --scene-flower-pink: #a86c8b;
+  --scene-flower-coral: #a87281;
+  --scene-flower-yellow: #a99a62;
+  --scene-flower-lavender: #786aa6;
+  --scene-flower-white: #a9a8c6;
+  --scene-flower-centre: #b59a55;
+  --scene-sun: #ffd76e;
+}
+
+/* ----------------------------------------------------------------------
+   Layout: a fixed layer behind everything, never in the way
+   ---------------------------------------------------------------------- */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene-sky {
+  position: absolute;
+  inset: 0;
+  transition: opacity 2.4s ease;
+}
+.scene-sky--day {
+  background: linear-gradient(180deg, #9fcdf0 0%, #c4e3f7 38%, #e9f4fb 62%, #fde9cc 100%);
+}
+.scene-sky--night {
+  background:
+    radial-gradient(ellipse at 78% 14%, rgb(120 110 200 / 0.25), transparent 45%),
+    linear-gradient(180deg, #070b24 0%, #121540 40%, #261c4f 70%, #3b2a5a 100%);
+  opacity: 0;
+}
+[data-theme="night"] .scene-sky--night {
+  opacity: 1;
+}
+
+/* Every illustrated shape fades its colour when the theme changes */
+.scene-ground path,
+.scene-ground rect,
+.scene-ground circle,
+.scene-ground ellipse,
+.scene-ground polygon,
+.scene-ground use {
+  transition: fill 2.2s ease, stroke 2.2s ease;
+}
+
+/* ----------------------------------------------------------------------
+   Ground SVG: pinned to the bottom, scales with the screen
+   ---------------------------------------------------------------------- */
+.scene-ground {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(250px, 50vh, 560px);
+}
+
+.scene-hill-far { fill: var(--scene-hill-far); }
+.scene-hill-mid { fill: var(--scene-hill-mid); }
+.scene-hill-near { fill: var(--scene-hill-near); }
+.scene-tree-crown { fill: var(--scene-tree); }
+.scene-tree-light { fill: var(--scene-tree-light); }
+.scene-trunk { fill: var(--scene-trunk); }
+.scene-wall { fill: var(--scene-wall); }
+.scene-wall-shade { fill: var(--scene-wall-shade); }
+.scene-roof { fill: var(--scene-roof); }
+.scene-trim { fill: var(--scene-trim); }
+.scene-door { fill: var(--scene-door); }
+.scene-path { fill: var(--scene-path); }
+.scene-frame { fill: none; stroke: var(--scene-frame); stroke-width: 2; }
+.scene-fence { fill: none; stroke: var(--scene-fence); stroke-width: 3; stroke-linecap: round; }
+.scene-stem { fill: none; stroke: var(--scene-stem); stroke-width: 2; }
+.scene-leaf { fill: var(--scene-leaf); }
+.scene-flower-centre { fill: var(--scene-flower-centre); }
+.scene-flower--pink { fill: var(--scene-flower-pink); }
+.scene-flower--coral { fill: var(--scene-flower-coral); }
+.scene-flower--yellow { fill: var(--scene-flower-yellow); }
+.scene-flower--lavender { fill: var(--scene-flower-lavender); }
+.scene-flower--white { fill: var(--scene-flower-white); }
+
+/* ----------------------------------------------------------------------
+   Sun ↔ moon
+   ---------------------------------------------------------------------- */
+.scene-sun-disc { fill: var(--scene-sun); }
+.scene-sun {
+  transform-box: view-box;
+  /* Coming back to morning: wait a moment, then rise */
+  transition: transform 2.2s ease 0.3s, opacity 2s ease 0.3s;
+}
+[data-theme="night"] .scene-sun {
+  /* Going to night: sink behind the hills straight away */
+  transform: translateY(110px);
+  opacity: 0;
+  transition: transform 2s ease, opacity 1.6s ease;
+}
+
+.scene-moon {
+  position: absolute;
+  top: clamp(84px, 13vh, 140px);
+  right: clamp(24px, 12vw, 200px);
+  width: clamp(54px, 7vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 40px 14px rgb(255 244 205 / 0.28), 0 0 120px 40px rgb(190 180 255 / 0.12);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1s ease, transform 1.2s ease;
+}
+[data-theme="night"] .scene-moon {
+  opacity: 1;
+  transform: none;
+  transition: opacity 2.2s ease 0.7s, transform 2.6s ease 0.7s;
+}
+.scene-moon svg { width: 100%; height: 100%; display: block; }
+
+/* ----------------------------------------------------------------------
+   Stars and the Milky Way
+   ---------------------------------------------------------------------- */
+.scene-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #fffbe8;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+[data-theme="night"] .scene-stars {
+  opacity: 1;
+  transition: opacity 2.4s ease 1s; /* stars come out after the sky darkens */
+}
+.scene-milkyway-stars { opacity: 0.55; }
+
+.scene-milkyway {
+  position: absolute;
+  left: -20%;
+  top: 4%;
+  width: 140%;
+  height: 34%;
+  transform: rotate(-21deg);
+  background:
+    radial-gradient(ellipse 40% 50% at 30% 50%, rgb(205 190 255 / 0.34), transparent 70%),
+    radial-gradient(ellipse 35% 45% at 58% 46%, rgb(255 220 235 / 0.22), transparent 70%),
+    radial-gradient(ellipse 30% 40% at 80% 54%, rgb(180 210 255 / 0.22), transparent 70%);
+  filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+[data-theme="night"] .scene-milkyway {
+  opacity: 0.9;
+  transition: opacity 3s ease 1.4s;
+}
+
+.scene-star--twinkle {
+  animation: scene-twinkle 4.5s ease-in-out infinite;
+}
+@keyframes scene-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* ----------------------------------------------------------------------
+   Birds (morning only): glide across, gently bobbing and flapping
+   ---------------------------------------------------------------------- */
+.scene-birds {
+  position: absolute;
+  /* The band of sky birds fly through: starts below the sticky header
+     (80px) so they aren't hidden behind it, ends above the hills. */
+  inset: 96px 0 52% 0;
+  transition: opacity 1.8s ease 0.6s;
+}
+[data-theme="night"] .scene-birds {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.scene-bird {
+  position: absolute;
+  left: 18%; /* resting spot if motion is reduced */
+  display: block;
+  animation: scene-bird-fly linear infinite;
+}
+.scene-bird-wings {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: #4f4a58;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 50% 55%;
+  animation: scene-bird-flap 0.9s ease-in-out infinite;
+}
+@keyframes scene-bird-fly {
+  0% { transform: translate(-30vw, 0); }
+  25% { transform: translate(5vw, -10px); }
+  50% { transform: translate(40vw, 6px); }
+  75% { transform: translate(75vw, -6px); }
+  100% { transform: translate(110vw, 0); }
+}
+@keyframes scene-bird-flap {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(-0.55); }
+}
+/* No point animating what nobody can see */
+[data-theme="night"] .scene-bird,
+[data-theme="night"] .scene-bird-wings {
+  animation-play-state: paused;
+}
+
+/* ----------------------------------------------------------------------
+   Farmhouse windows: the lights come on one by one at night
+   ---------------------------------------------------------------------- */
+.scene-window { fill: var(--scene-window); }
+/* (".scene-ground .scene-glow" — specific enough to beat the general
+   ".scene-ground circle" colour rule above, so the fade-out timing applies.) */
+.scene-ground .scene-glow {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+[data-theme="night"] .scene-ground .scene-glow { opacity: 1; }
+/* Staggered: each window lights up a moment after the previous one */
+[data-theme="night"] .scene-window--1 { transition-delay: 1.2s; }
+[data-theme="night"] .scene-window--2 { transition-delay: 1.8s; }
+[data-theme="night"] .scene-window--3 { transition-delay: 2.3s; }
+[data-theme="night"] .scene-window--4 { transition-delay: 2.8s; }
+[data-theme="night"] .scene-ground .scene-glow--1 { transition: opacity 1.4s ease 1.2s; }
+[data-theme="night"] .scene-ground .scene-glow--2 { transition: opacity 1.4s ease 1.8s; }
+[data-theme="night"] .scene-ground .scene-glow--3 { transition: opacity 1.4s ease 2.3s; }
+[data-theme="night"] .scene-ground .scene-glow--4 { transition: opacity 1.4s ease 2.8s; }
+/* A gentle lamplight flicker on the whole group. It starts only after all
+   windows are lit: an animation on the glows themselves would override
+   their staggered fade-in and switch them all on at once. */
+[data-theme="night"] .scene-window-glows {
+  animation: scene-lamp-flicker 7s ease-in-out 4.5s infinite;
+}
+@keyframes scene-lamp-flicker {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.85; }
+  55% { opacity: 0.95; }
+}
+
+/* ----------------------------------------------------------------------
+   Fireflies (night only): drift among the flowers and glow softly
+   ---------------------------------------------------------------------- */
+.scene-fireflies {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+[data-theme="night"] .scene-fireflies {
+  opacity: 1;
+  transition: opacity 2.5s ease 1.8s;
+}
+.scene-firefly {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: scene-firefly-drift-0, scene-firefly-glow;
+  animation-timing-function: ease-in-out, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-play-state: paused; /* only move when visible (night) */
+}
+.scene-firefly--path1 { animation-name: scene-firefly-drift-1, scene-firefly-glow; }
+.scene-firefly--path2 { animation-name: scene-firefly-drift-2, scene-firefly-glow; }
+[data-theme="night"] .scene-firefly {
+  animation-play-state: running;
+}
+@keyframes scene-firefly-drift-0 {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(14px, -10px); }
+  66% { transform: translate(-8px, -18px); }
+}
+@keyframes scene-firefly-drift-1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-16px, -12px); }
+}
+@keyframes scene-firefly-drift-2 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(8px, 8px); }
+  75% { transform: translate(18px, -14px); }
+}
+@keyframes scene-firefly-glow {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 1; }
+}
+
+/* ----------------------------------------------------------------------
+   Reduced motion: keep the scene, drop the movement.
+   (globals.css already shortens all animations; here we also make sure
+   nothing is left mid-flight in an odd place.)
+   ---------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .scene-bird,
+  .scene-bird-wings,
+  .scene-firefly,
+  .scene-star--twinkle,
+  .scene-window-glows {
+    animation: none !important;
+  }
+  .scene-firefly { opacity: 0.8; }
+}

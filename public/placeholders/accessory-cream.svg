@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <pattern id="knit" width="28" height="24" patternUnits="userSpaceOnUse">
+      <path d="M4 6 L14 18 L24 6" stroke="#8a6240" stroke-width="2" fill="none" opacity="0.08" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="#f1e6d6"/>
+  <rect width="600" height="600" fill="url(#knit)"/>
+  
+    <circle cx="450.0" cy="300.0" r="62" fill="#8a6240" opacity="0.85"/><circle cx="435.1" cy="365.1" r="62" fill="#e0b98f" opacity="1"/><circle cx="393.5" cy="417.3" r="62" fill="#8a6240" opacity="0.85"/><circle cx="333.4" cy="446.2" r="62" fill="#e0b98f" opacity="1"/><circle cx="266.6" cy="446.2" r="62" fill="#8a6240" opacity="0.85"/><circle cx="206.5" cy="417.3" r="62" fill="#e0b98f" opacity="1"/><circle cx="164.9" cy="365.1" r="62" fill="#8a6240" opacity="0.85"/><circle cx="150.0" cy="300.0" r="62" fill="#e0b98f" opacity="1"/><circle cx="164.9" cy="234.9" r="62" fill="#8a6240" opacity="0.85"/><circle cx="206.5" cy="182.7" r="62" fill="#e0b98f" opacity="1"/><circle cx="266.6" cy="153.8" r="62" fill="#8a6240" opacity="0.85"/><circle cx="333.4" cy="153.8" r="62" fill="#e0b98f" opacity="1"/><circle cx="393.5" cy="182.7" r="62" fill="#8a6240" opacity="0.85"/><circle cx="435.1" cy="234.9" r="62" fill="#e0b98f" opacity="1"/>
+    <circle cx="300" cy="300" r="105" fill="#f1e6d6"/>
+    <circle cx="300" cy="300" r="150" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round" opacity="0.7"/>
+  <text x="300" y="575" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#8a6240" opacity="0.7">Sample illustration</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <pattern id="knit" width="28" height="24" patternUnits="userSpaceOnUse">
+      <path d="M4 6 L14 18 L24 6" stroke="#8a6240" stroke-width="2" fill="none" opacity="0.08" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="#f1e6d6"/>
+  <rect width="600" height="600" fill="url(#knit)"/>
+  
+    <path d="M230 230 C 230 120, 370 120, 370 230" stroke="#8a6240" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <path d="M160 230 H440 L415 490 Q412 510 392 510 H208 Q188 510 185 490 Z" fill="#e0b98f" stroke="#8a6240" stroke-width="4"/>
+    <path d="M178 270 H422" stroke="#8a6240" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" opacity="0.55"/><path d="M178 310 H422" stroke="#8a6240" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" opacity="0.55"/><path d="M178 350 H422" stroke="#8a6240" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" opacity="0.55"/><path d="M178 390 H422" stroke="#8a6240" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" opacity="0.55"/><path d="M178 430 H422" stroke="#8a6240" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" opacity="0.55"/><path d="M178 470 H422" stroke="#8a6240" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" opacity="0.55"/>
+    <circle cx="300" cy="330" r="30" fill="#d49a96"/><circle cx="300" cy="330" r="12" fill="#f3d58a"/>
+  <text x="300" y="575" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#8a6240" opacity="0.7">Sample illustration</text>
+</svg>

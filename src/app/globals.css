@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/*
+  DESIGN TOKENS
+  -------------
+  Every colour and font the site uses is defined once here.
+  Tailwind v4 reads the @theme block and creates utility classes from it,
+  e.g. --color-rose-deep  ->  bg-rose-deep, text-rose-deep, border-rose-deep
+       --font-serif       ->  font-serif
+  To re-theme the whole site, change the values here.
+
+  The values in @theme are MORNING mode (unchanged from before).
+  NIGHT mode re-defines the same names further down, so every page and
+  component switches automatically — nothing else needs to know.
+*/
+@theme {
+  /* Backgrounds */
+  --color-ivory: #fffcf7;
+  --color-cream: #f9f2e7;
+  --color-linen: #f1e6d6;
+  /* Cards and panels (was plain white) */
+  --color-surface: #ffffff;
+
+  /* Dusty pink (primary accent) */
+  --color-blush: #f5e1dc;
+  --color-rose: #d49a96;
+  --color-rose-deep: #9e5656; /* dark enough for white text / readable links */
+  --color-rose-deeper: #8a4747; /* hover shade for pink buttons */
+
+  /* Sage green (secondary accent) */
+  --color-sage-light: #e3eadc;
+  --color-sage: #9fb495;
+  --color-sage-deep: #56704d;
+  --color-sage-deeper: #48603f; /* hover shade for green buttons */
+
+  /* Text */
+  --color-ink: #3d3230;
+  --color-muted: #6f605b;
+  /* Text on pink/green buttons and badges */
+  --color-on-accent: #ffffff;
+
+  /* Fonts (the CSS variables are created by next/font in layout.tsx).
+     --font-bengali is only used for characters the main fonts lack, like ৳. */
+  --font-serif: var(--font-fraunces), var(--font-bengali), Georgia, serif;
+  --font-sans: var(--font-nunito), var(--font-bengali), system-ui, sans-serif;
+
+  /* Soft, warm shadows */
+  --shadow-soft: 0 2px 6px rgb(61 50 48 / 0.05), 0 8px 24px rgb(61 50 48 / 0.06);
+  --shadow-lift: 0 4px 10px rgb(61 50 48 / 0.07), 0 16px 36px rgb(61 50 48 / 0.1);
+}
+
+:root {
+  color-scheme: light;
+}
+
+/*
+  NIGHT MODE — same names, moonlit values: deep navy and plum backgrounds,
+  light warm text, and lighter accents so links stay readable on dark.
+  Text on accent buttons becomes dark (on-accent), because the accents
+  themselves get lighter.
+*/
+:root[data-theme="night"] {
+  color-scheme: dark;
+
+  --color-ivory: #121729;
+  --color-cream: #1a2039;
+  --color-linen: #2f3758;
+  --color-surface: #1d2340;
+
+  --color-blush: #392a43;
+  --color-rose: #c98f98;
+  --color-rose-deep: #f2b5b0;
+  --color-rose-deeper: #f8cfcb;
+
+  --color-sage-light: #1d2c32;
+  --color-sage: #7d9a85;
+  --color-sage-deep: #a9cba0;
+  --color-sage-deeper: #c3dcbb;
+
+  --color-ink: #f3ece4;
+  --color-muted: #b9b0c4;
+  --color-on-accent: #1b1530;
+
+  --shadow-soft: 0 2px 6px rgb(0 0 0 / 0.25), 0 8px 24px rgb(0 0 0 / 0.25);
+  --shadow-lift: 0 4px 10px rgb(0 0 0 / 0.3), 0 16px 36px rgb(0 0 0 / 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* The page colour lives on <html> so the landscape (on public pages) can
+     sit between it and the content. */
+  background-color: var(--color-ivory);
+}
+
+body {
+  color: var(--color-ink);
+}
+
+/*
+  THEME TRANSITION — while switching themes, lib/theme.ts adds this class
+  for ~2.5s so colours fade gently instead of jumping. It's only on during
+  a switch, so normal hover effects stay quick the rest of the time.
+*/
+/* (The landscape, .scene, has its own longer, staged timings — so it's excluded.) */
+html.theme-transition,
+html.theme-transition *:not(.scene):not(.scene *),
+html.theme-transition *:not(.scene):not(.scene *)::before,
+html.theme-transition *:not(.scene):not(.scene *)::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow, opacity;
+  transition-duration: 1.2s;
+  transition-timing-function: ease;
+}
+
+/*
+  "Paper" layer over the landscape on public pages, so text stays easy to
+  read while the scenery still shows through softly. (Opacity, not blur:
+  blurring a full-screen layer is slow on phones.)
+*/
+.page-veil,
+.site-main {
+  background-color: color-mix(in oklab, var(--color-ivory) 86%, transparent);
+}
+/* The homepage hero shows the landscape directly; the sections after it
+   are wrapped in .page-veil instead (see app/(site)/page.tsx). */
+.site-main:has(> .scene-hero) {
+  background-color: transparent;
+}
+
+/* Visible keyboard focus everywhere — important for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-rose-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Respect people who ask their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    /* Without this, looping animations would flicker at top speed. */
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
